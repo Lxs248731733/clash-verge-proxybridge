@@ -6,10 +6,14 @@ import { debugLog } from '@/utils/debug'
 
 import { commands } from './bindings'
 import type {
+  AppProxyRuleStats,
+  AppProxyStatus,
   DownloadEvent,
+  IAppProxyRule,
   JsonValue,
   ListenerProbe,
   ProxyPortSettings,
+  RunningProcessInfo,
   UnlockItem,
   ProxyViewV1_Serialize as ProxyViewV1,
   ProfileSelection,
@@ -18,6 +22,10 @@ import type {
 } from './bindings'
 
 export type {
+  AppProxyRuleStats,
+  AppProxyStatus,
+  IAppProxyRule,
+  RunningProcessInfo,
   RunningMode,
   RunStateView_Serialize as RunState,
   FailedOperation,
@@ -502,4 +510,27 @@ export async function checkMediaUnlock(onComplete: Channel<UnlockItem>) {
 
 export async function checkMediaUnlockItem(name: string) {
   return commands.checkMediaUnlockItem(name)
+}
+
+export async function getAppProxyStatus() {
+  return commands.getAppProxyStatus()
+}
+
+export async function setAppProxyEnabled(enabled: boolean) {
+  return commands.setAppProxyEnabled(enabled)
+}
+
+export async function saveAppProxyRules(rules: IAppProxyRule[]) {
+  return commands.saveAppProxyRules(rules)
+}
+
+export async function getRunningProcesses() {
+  return commands.getRunningProcesses()
+}
+
+export async function setAppProxyOsd(
+  globalOsd: boolean | null,
+  windowOsd: boolean | null,
+) {
+  return commands.setAppProxyOsd(globalOsd, windowOsd)
 }

@@ -17,3 +17,9 @@ target
 .vfox
 .claude
 .zed
+
+# ProxyBridge / WinDivert third-party binaries and archives
+third_party/WinDivert-*/
+third_party/WinDivert-*.zip
+src-tauri/resources/ProxyBridgeCore.dll
+src-tauri/resources/WinDivert*

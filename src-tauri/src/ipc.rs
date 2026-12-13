@@ -95,6 +95,11 @@ pub fn builder() -> tauri_specta::Builder<tauri::Wry> {
             cmd::get_unlock_items,
             cmd::check_media_unlock,
             cmd::check_media_unlock_item,
+            cmd::get_app_proxy_status,
+            cmd::set_app_proxy_enabled,
+            cmd::save_app_proxy_rules,
+            cmd::get_running_processes,
+            cmd::set_app_proxy_osd,
         ])
         .error_handling(tauri_specta::ErrorHandlingMode::Throw)
         .dangerously_cast_bigints_to_number()

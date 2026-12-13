@@ -205,6 +205,27 @@ pub struct IVerge {
     pub hover_jump_navigator_delay: Option<u64>,
 
     pub enable_external_controller: Option<bool>,
+
+    pub enable_app_proxy: Option<bool>,
+
+    pub app_proxy_global_osd: Option<bool>,
+
+    pub app_proxy_window_osd: Option<bool>,
+
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub app_proxy_rules: Option<Vec<IAppProxyRule>>,
+}
+
+#[derive(Default, Debug, Clone, Deserialize, Serialize, specta::Type, PartialEq, Eq)]
+#[serde(default)]
+pub struct IAppProxyRule {
+    pub id: String,
+    pub process_name: String,
+    pub exe_path: Option<String>,
+    pub action: String,
+    pub protocol: String,
+    pub enabled: bool,
+    pub note: Option<String>,
 }
 
 #[derive(Default, Debug, Clone, Deserialize, Serialize, specta::Type)]
@@ -390,6 +411,10 @@ impl IVerge {
             enable_dns_settings: Some(false),
             home_cards: None,
             enable_external_controller: Some(false),
+            enable_app_proxy: Some(false),
+            app_proxy_global_osd: Some(false),
+            app_proxy_window_osd: Some(false),
+            app_proxy_rules: Some(Vec::new()),
             ..Self::default()
         }
     }
@@ -485,6 +510,10 @@ impl IVerge {
         patch_opt_field!(self, patch, enable_dns_settings);
         patch_opt_field!(self, patch, home_cards);
         patch_opt_field!(self, patch, enable_external_controller);
+        patch_opt_field!(self, patch, enable_app_proxy);
+        patch_opt_field!(self, patch, app_proxy_global_osd);
+        patch_opt_field!(self, patch, app_proxy_window_osd);
+        patch_opt_field!(self, patch, app_proxy_rules);
     }
 
     pub fn get_log_level(&self) -> LevelFilter {

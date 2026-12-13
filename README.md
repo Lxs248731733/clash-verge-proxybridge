@@ -1,16 +1,49 @@
 <h1 align="center">
   <img src="./src-tauri/icons/icon.png" alt="Clash" width="128" />
   <br>
-  Continuation of <a href="https://github.com/zzzgydi/clash-verge">Clash Verge</a>
+  Clash Verge Rev + ProxyBridge
   <br>
 </h1>
 
 <h3 align="center">
-A Clash Meta GUI based on <a href="https://github.com/tauri-apps/tauri">Tauri</a>.
+基于 <a href="https://github.com/clash-verge-rev/clash-verge-rev">Clash Verge Rev</a> 集成 <a href="https://github.com/InterceptSuite/ProxyBridge">ProxyBridge</a> 的 Windows 应用级分流代理客户端。
 </h3>
 
+## ✨ 本分支新增特性（App Proxy / 应用代理）
+
+本仓库基于 **Clash Verge Rev v2.6.0**，原生集成 **ProxyBridge + WinDivert** 驱动级透明代理能力，无需开启全局 TUN 即可按进程精细化控制代理：
+
+- **按应用分流代理**：支持为指定进程/可执行文件配置 `代理 (Proxy)`、`直连 (Direct)` 或 `拦截 (Block)` 规则，支持 TCP / UDP / TCP+UDP 协议控制。
+- **自动对接 Clash 内核**：自动读取并接入当前 Clash Verge Rev 混合代理端口（SOCKS5），开箱即用。
+- **运行中进程一键选取**：支持扫描当前正在运行的 Windows 进程列表，或手动浏览选择 `.exe` 程序添加规则。
+- **实时流量与连接监控**：按规则和全局维度实时展示上传/下载速率、累计流量与活跃连接数，支持 OSD 悬浮显示开关。
+
+> **注意**：Windows 下启用应用代理（WinDivert 驱动拦截）需要**管理员权限**运行。
+
+## 📦 下载与安装
+
+请前往本仓库 [Releases 页面](https://github.com/Lxs248731733/clash-verge-proxybridge/releases) 下载最新的 Windows x64 NSIS 安装包（`Clash Verge_2.6.0_x64-setup.exe`）。
+
+## 🛠️ 从源码构建（Windows）
+
+```powershell
+# 1. 拉取仓库及 ProxyBridge 子模块
+git clone --recursive https://github.com/Lxs248731733/clash-verge-proxybridge.git
+cd clash-verge-proxybridge
+
+# 2. 下载 WinDivert 2.2.2-A 并解压到 third_party/WinDivert-2.2.2-A，编译 ProxyBridgeCore.dll
+.\scripts\build-proxybridge-win.ps1 -WinDivertDir .\third_party\WinDivert-2.2.2-A
+
+# 3. 安装依赖、准备内核资源并打包
+pnpm i
+pnpm run prebuild
+pnpm run build:fast
+```
+
+---
+
 <p align="center">
-  Languages:
+  Upstream Languages:
   <a href="./docs/README_en.md">English</a> ·
   <a href="./docs/README_es.md">Español</a> ·
   <a href="./docs/README_fa.md">فارسی</a> ·
@@ -121,6 +154,9 @@ Issue and PR welcome!
 
 Clash Verge rev was based on or inspired by these projects and so on:
 
+- [clash-verge-rev/clash-verge-rev](https://github.com/clash-verge-rev/clash-verge-rev): Upstream Clash Verge Rev client.
+- [InterceptSuite/ProxyBridge](https://github.com/InterceptSuite/ProxyBridge): Transparent per-application proxy engine for Windows.
+- [basil00/WinDivert](https://github.com/basil00/WinDivert): Windows Packet Divert driver.
 - [zzzgydi/clash-verge](https://github.com/zzzgydi/clash-verge): A Clash GUI based on tauri. Supports Windows, macOS and Linux.
 - [tauri-apps/tauri](https://github.com/tauri-apps/tauri): Build smaller, faster, and more secure desktop applications with a web frontend.
 - [Dreamacro/clash](https://github.com/Dreamacro/clash): A rule-based tunnel in Go.

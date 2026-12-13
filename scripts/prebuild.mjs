@@ -620,9 +620,13 @@ async function resolveServiceBundle() {
     }
     return
   }
+  const serviceTarget =
+    SIDECAR_HOST === 'x86_64-pc-windows-gnu'
+      ? 'x86_64-pc-windows-msvc'
+      : SIDECAR_HOST
   const { archiveFile, downloadURL } = resolveServiceRelease(
     cargoManifest,
-    SIDECAR_HOST,
+    serviceTarget,
     platform,
   )
   const tempDir = path.join(TEMP_DIR, 'clash-verge-service-ipc')

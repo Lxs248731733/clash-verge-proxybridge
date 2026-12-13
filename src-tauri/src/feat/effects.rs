@@ -142,6 +142,10 @@ verge_registry! {
     enable_hover_jump_navigator => NoEffect;
     hover_jump_navigator_delay => NoEffect;
     enable_external_controller => [RestartCore];
+    enable_app_proxy => NoEffect;
+    app_proxy_global_osd => NoEffect;
+    app_proxy_window_osd => NoEffect;
+    app_proxy_rules => NoEffect;
 }
 
 pub(super) fn clash_effects(patch: &serde_yaml_ng::Mapping) -> EffectPlan {

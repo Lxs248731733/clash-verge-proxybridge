@@ -93,6 +93,13 @@ async fn resolve_setup() {
 
     Handle::refresh_clash();
     refresh_tray_menu().await;
+    #[cfg(windows)]
+    if Config::verge().await.latest_arc().enable_app_proxy.unwrap_or(false) {
+        logging_error!(
+            Type::Setup,
+            crate::core::app_proxy::AppProxyManager::global().sync_from_config().await
+        );
+    }
     resolve_done();
 }
 

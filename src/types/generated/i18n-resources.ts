@@ -244,6 +244,7 @@ export interface TranslationResources {
             unlock: string
           }
           tabs: {
+            appProxy: string
             connections: string
             home: string
             logs: string

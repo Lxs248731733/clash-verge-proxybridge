@@ -178,6 +178,7 @@ pub async fn quit() {
 }
 
 pub async fn clean_async() -> CleanupResult {
+    crate::core::app_proxy::AppProxyManager::global().stop();
     let stop_error = Mutex::new(None);
     let mut result = run_interactive_cleanup_transition(
         || async {

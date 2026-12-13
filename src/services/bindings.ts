@@ -184,9 +184,63 @@ export const commands = {
     }),
   checkMediaUnlockItem: (name: string) =>
     __TAURI_INVOKE<UnlockItem_Serialize>('check_media_unlock_item', { name }),
+  getAppProxyStatus: () =>
+    __TAURI_INVOKE<AppProxyStatus>('get_app_proxy_status'),
+  setAppProxyEnabled: (enabled: boolean) =>
+    __TAURI_INVOKE<AppProxyStatus>('set_app_proxy_enabled', { enabled }),
+  saveAppProxyRules: (rules: IAppProxyRule[]) =>
+    __TAURI_INVOKE<AppProxyStatus>('save_app_proxy_rules', { rules }),
+  getRunningProcesses: () =>
+    __TAURI_INVOKE<RunningProcessInfo[]>('get_running_processes'),
+  setAppProxyOsd: (
+    globalOsd: boolean | null,
+    windowOsd: boolean | null,
+  ) =>
+    __TAURI_INVOKE<null>('set_app_proxy_osd', {
+      globalOsd,
+      windowOsd,
+    }),
 }
 
 /* Types */
+export type IAppProxyRule = {
+  id: string
+  process_name: string
+  exe_path: string | null
+  action: string
+  protocol: string
+  enabled: boolean
+  note: string | null
+}
+
+export type AppProxyRuleStats = {
+  rule_id: string
+  rx_speed: number
+  tx_speed: number
+  rx_bytes: number
+  tx_bytes: number
+  connections: number
+}
+
+export type AppProxyStatus = {
+  running: boolean
+  enabled: boolean
+  loaded: boolean
+  proxy_port: number
+  total_rx_speed: number
+  total_tx_speed: number
+  total_rx_bytes: number
+  total_tx_bytes: number
+  total_connections: number
+  error: string | null
+  rule_stats: AppProxyRuleStats[]
+}
+
+export type RunningProcessInfo = {
+  pid: number
+  name: string
+  exe_path: string | null
+}
 export type AutoProxy = {
   enable: boolean
   url: string
@@ -460,6 +514,10 @@ export type IVerge_Deserialize = {
   /**  代理页面自动滚动延迟（毫秒） */
   hover_jump_navigator_delay?: number | null
   enable_external_controller?: boolean | null
+  enable_app_proxy?: boolean | null
+  app_proxy_global_osd?: boolean | null
+  app_proxy_window_osd?: boolean | null
+  app_proxy_rules?: IAppProxyRule[] | null
   tray_icon?: string | null
   verge_redir_port?: number | null
   verge_redir_enabled?: boolean | null
@@ -551,6 +609,10 @@ export type IVerge_Serialize = {
   /**  代理页面自动滚动延迟（毫秒） */
   hover_jump_navigator_delay: number | null
   enable_external_controller: boolean | null
+  enable_app_proxy?: boolean | null
+  app_proxy_global_osd?: boolean | null
+  app_proxy_window_osd?: boolean | null
+  app_proxy_rules?: IAppProxyRule[] | null
   tray_icon?: string | null
   verge_redir_port?: number | null
   verge_redir_enabled?: boolean | null
