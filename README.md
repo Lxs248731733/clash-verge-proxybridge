@@ -6,8 +6,10 @@
 </h1>
 
 <h3 align="center">
-基于 <a href="https://github.com/clash-verge-rev/clash-verge-rev">Clash Verge Rev</a> 集成 <a href="https://github.com/InterceptSuite/ProxyBridge">ProxyBridge</a> 的 Windows 应用级分流代理客户端。
+基于 <a href="https://github.com/clash-verge-rev/clash-verge-rev">Clash Verge Rev</a> 集成 <a href="https://github.com/InterceptSuite/ProxyBridge">ProxyBridge</a> 的 <strong>Windows (x64) 专属</strong>应用级分流代理客户端。
 </h3>
+
+> **平台支持声明**：本项目基于 WinDivert 驱动与 ProxyBridge 引擎实现底层透明代理，**仅支持 Windows（x64）**，不再支持 macOS / Linux / Android / iOS。
 
 ## ✨ 本分支新增特性（App Proxy / 应用代理）
 
@@ -74,6 +76,13 @@ pnpm run prebuild
 pnpm run build:fast
 ```
 
+## 🤖 自动构建与发布（GitHub Actions）
+
+本仓库已切换为专属 Windows（x64）的 GitHub Actions 自动打包工作流（[.github/workflows/build-windows.yml](./.github/workflows/build-windows.yml)），并已清理上游多余的多平台与定时构建工作流：
+
+- **推送代码自动构建**：向 `dev` 分支推送代码时，自动在 `windows-latest` 环境下载 WinDivert、编译 `ProxyBridgeCore.dll` 并构建 NSIS 安装包，完成后上传为工作流 Artifact（`clash-verge-proxybridge-windows-x64`）。
+- **打 Tag 自动发布 Release**：推送 `v*` 格式标签（或在 Actions 页面手动触发 `workflow_dispatch` 并勾选 `publish_release`）时，自动创建/更新 GitHub Release 并附带 `*-setup.exe` 安装包。
+
 ---
 
 <p align="center">
@@ -96,22 +105,9 @@ pnpm run build:fast
 
 ## Install
 
-请到发布页面下载对应的安装包：[Release page](https://github.com/clash-verge-rev/clash-verge-rev/releases)<br>
-Go to the [Release page](https://github.com/clash-verge-rev/clash-verge-rev/releases) to download the corresponding installation package<br>
-Supports Windows (x64/x86), Linux (x64/arm64) and macOS 11+ (intel/apple).
-支持 Windows (x64/x86)、Linux (x64/arm64) 和 macOS 11+ (intel/apple)。
+> **仅支持 Windows (x64)**：本项目不再支持 macOS、Linux、Android 或 iOS。
 
-#### 我应当怎样选择发行版
-
-| 版本        | 特征                                     | 链接                                                                                   |
-| :---------- | :--------------------------------------- | :------------------------------------------------------------------------------------- |
-| Stable      | 正式版，高可靠性，适合日常使用。         | [Release](https://github.com/clash-verge-rev/clash-verge-rev/releases)                 |
-| Alpha(废弃) | 测试发布流程。                           | [Alpha](https://github.com/clash-verge-rev/clash-verge-rev/releases/tag/alpha)         |
-| AutoBuild   | 滚动更新版，适合测试反馈，可能存在缺陷。 | [AutoBuild](https://github.com/clash-verge-rev/clash-verge-rev/releases/tag/autobuild) |
-
-#### 安装说明和常见问题，请到 [文档页](https://clash-verge-rev.github.io/) 查看
-
-### TG 频道: [@clash_verge_rev](https://t.me/clash_verge_re)
+请前往本仓库 [Releases 页面](https://github.com/Lxs248731733/clash-verge-proxybridge/releases) 下载 Windows x64 安装包（`*-setup.exe`），或在 GitHub Actions 每次构建产物的 Artifacts 中下载测试包。
 
 ---
 
